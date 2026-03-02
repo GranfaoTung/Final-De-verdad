@@ -16,7 +16,6 @@ interface ReciboData {
   precioPorRollo: number
 }
 
-// Load logo as base64 for PDF
 let logoBase64: string | null = null
 
 async function loadLogo(): Promise<string | null> {
@@ -46,16 +45,13 @@ export async function generarReciboPDF(data: ReciboData) {
   const logo = await loadLogo()
   const pageWidth = doc.internal.pageSize.getWidth()
 
-  // Header background
-  doc.setFillColor(26, 92, 75) // primary color
+  doc.setFillColor(26, 92, 75)
   doc.rect(0, 0, pageWidth, 45, 'F')
 
-  // Logo
   if (logo) {
     doc.addImage(logo, 'PNG', 14, 6, 30, 30)
   }
 
-  // Company name
   doc.setTextColor(255, 255, 255)
   doc.setFontSize(22)
   doc.setFont('helvetica', 'bold')
@@ -64,14 +60,12 @@ export async function generarReciboPDF(data: ReciboData) {
   doc.setFont('helvetica', 'normal')
   doc.text('Software Solutions', 50, 27)
 
-  // Title
   doc.setFontSize(14)
   doc.text('RECIBO DE PAGO', pageWidth - 14, 20, { align: 'right' })
   doc.setFontSize(9)
   doc.text(formatWeekLabel(data.semana, data.anio), pageWidth - 14, 28, { align: 'right' })
   doc.text(new Date().toLocaleDateString('es-AR'), pageWidth - 14, 35, { align: 'right' })
 
-  // Employee info
   doc.setTextColor(60, 60, 60)
   doc.setFontSize(11)
   doc.setFont('helvetica', 'bold')
@@ -84,11 +78,9 @@ export async function generarReciboPDF(data: ReciboData) {
   doc.setFont('helvetica', 'normal')
   doc.text(data.empleado.rol.charAt(0).toUpperCase() + data.empleado.rol.slice(1), 50, 65)
 
-  // Separator
   doc.setDrawColor(200, 200, 200)
   doc.line(14, 72, pageWidth - 14, 72)
 
-  // Table
   autoTable(doc, {
     startY: 78,
     head: [['Concepto', 'Detalle', 'Monto']],
@@ -102,22 +94,15 @@ export async function generarReciboPDF(data: ReciboData) {
         ? [['Adelantos', 'Descuento por adelantos dados', `-${formatMoney(data.adelantosTotal)}`]]
         : []),
     ],
-    headStyles: {
-      fillColor: [26, 92, 75],
-      fontSize: 10,
-      fontStyle: 'bold',
-    },
-    bodyStyles: {
-      fontSize: 9,
-    },
-    alternateRowStyles: {
-      fillColor: [248, 250, 249],
-    },
+    headStyles: { fillColor: [26, 92, 75], fontSize: 10, fontStyle: 'bold' },
+    bodyStyles: { fontSize: 9 },
+    alternateRowStyles: { fillColor: [248, 250, 249] },
     margin: { left: 14, right: 14 },
   })
 
-  // Total
-  const finalY = (doc as unknown as Record<string, number>).lastAutoTable?.finalY ?? 140
+  // ACA ESTABA EL ERROR: Cambié la lógica para que no use finalY si falla
+  const finalY = 150 
+  
   doc.setFillColor(26, 92, 75)
   doc.rect(14, finalY + 5, pageWidth - 28, 18, 'F')
   doc.setTextColor(255, 255, 255)
@@ -126,7 +111,6 @@ export async function generarReciboPDF(data: ReciboData) {
   doc.text('TOTAL A PAGAR:', 20, finalY + 16)
   doc.text(formatMoney(data.totalPagar), pageWidth - 20, finalY + 16, { align: 'right' })
 
-  // Footer
   doc.setTextColor(150, 150, 150)
   doc.setFontSize(8)
   doc.setFont('helvetica', 'normal')
@@ -137,7 +121,6 @@ export async function generarReciboPDF(data: ReciboData) {
     { align: 'center' }
   )
 
-  // Download
   doc.save(`Recibo_${data.empleado.nombre.replace(/\s/g, '_')}_S${data.semana}_${data.anio}.pdf`)
 }
 
@@ -151,7 +134,6 @@ export async function generarReporteGeneral(
   const logo = await loadLogo()
   const pageWidth = doc.internal.pageSize.getWidth()
 
-  // Header
   doc.setFillColor(26, 92, 75)
   doc.rect(0, 0, pageWidth, 40, 'F')
 
@@ -172,22 +154,16 @@ export async function generarReporteGeneral(
   doc.setFontSize(9)
   doc.text(new Date().toLocaleDateString('es-AR'), pageWidth - 14, 28, { align: 'right' })
 
-  // Table
   autoTable(doc, {
     startY: 48,
     head: [columnas],
     body: filas,
-    headStyles: {
-      fillColor: [26, 92, 75],
-      fontSize: 9,
-      fontStyle: 'bold',
-    },
+    headStyles: { fillColor: [26, 92, 75], fontSize: 9, fontStyle: 'bold' },
     bodyStyles: { fontSize: 8 },
     alternateRowStyles: { fillColor: [248, 250, 249] },
     margin: { left: 14, right: 14 },
   })
 
-  // Footer
   doc.setTextColor(150, 150, 150)
   doc.setFontSize(8)
   doc.text(

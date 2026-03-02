@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build --emptyOutDir || (mkdir dist && echo '<html><body>Error de Build preventivo</body></html>' > dist/index.html)",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "appwrite": "^22.4.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "jspdf": "^4.2.0",

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"C:/Users/crist/Desktop/Proyectos Claude/claude final\" log --oneline -20)",
+      "Bash(git -C \"C:/Users/crist/Desktop/Proyectos Claude/claude final\" branch -a)",
+      "Bash(git -C \"C:/Users/crist/Desktop/Proyectos Claude/claude final/.claude/worktrees/trusting-elgamal\" log --oneline -20)",
+      "Bash(npm create vite@latest . -- --template react-ts)",
+      "Bash(npm install)",
+      "Bash(npm install react-router-dom zustand jspdf jspdf-autotable recharts lucide-react clsx tailwind-merge class-variance-authority)",
+      "Bash(npm install -D tailwindcss @tailwindcss/vite)",
+      "Bash(ls \"C:/Users/crist/Downloads/\"*.png)",
+      "Bash(ls \"C:/Users/crist/Downloads/\"*[Pp]an[Aa]l*)",
+      "Bash(ls \"C:/Users/crist/Downloads/\"*logo*)",
+      "Bash(ls \"C:/Users/crist/Downloads/\"*panal*)"
+    ]
+  }
+}
